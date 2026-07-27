@@ -1,0 +1,33 @@
+{
+  "name": "mozie",
+  "version": "0.1.0+codex.20260722130410",
+  "description": "Find, evaluate, and run personalized creator campaigns in your Mozie workspace.",
+  "author": {
+    "name": "Synapticks Inc.",
+    "url": "https://mozie.app"
+  },
+  "homepage": "https://mozie.app",
+  "interface": {
+    "displayName": "Mozie",
+    "shortDescription": "Find creators, run campaigns",
+    "longDescription": "Find creators, run personalized campaigns, and measure results in your authorized Mozie workspace.",
+    "developerName": "Synapticks Inc.",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://mozie.app",
+    "supportURL": "https://mozie.app",
+    "privacyPolicyURL": "https://mozie.app/legal/privacy",
+    "termsOfServiceURL": "https://mozie.app/legal/terms",
+    "composerIcon": "./assets/mozie-icon.svg",
+    "logo": "./assets/mozie-icon.svg",
+    "defaultPrompt": [
+      "Find creators for my campaign brief and explain the fit.",
+      "Show my campaign health and the highest-priority next actions.",
+      "Draft personalized outreach, then ask for approval before sending."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}
