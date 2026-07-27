@@ -2,7 +2,10 @@
 
 ## Distribution boundary
 
-The plugin package contains only the manifest, remote MCP URL, and public metadata. It must never contain server source, private documents, `.env` files, tokens, OAuth client secrets, API keys, test credentials, or customer data. The public manifest intentionally omits a source-repository link.
+The plugin package contains only its manifest, public workflow skills, remote
+MCP URL, public metadata, and assets. It must never contain server source,
+private documents, `.env` files, tokens, OAuth client secrets, API keys, test
+credentials, or customer data.
 
 ## Authentication and tenancy
 
@@ -11,6 +14,8 @@ The plugin package contains only the manifest, remote MCP URL, and public metada
 - Treat client-supplied workspace, team, and resource IDs as untrusted; verify membership and parent-resource ownership on every request.
 - Permit context switching only among workspaces and teams returned for the authenticated user.
 - Keep internal, administrative, and operations-only MCP servers out of this plugin.
+- Keep public self-serve outreach email-only. Do not expose Instagram or
+  WhatsApp automation, provider-event operations, or finance writes.
 
 ## Tool safety and output minimization
 
@@ -32,7 +37,8 @@ Return only task-relevant fields. For contact enrichment, expose status or maske
 | Discovery | `creators.search`, `briefSearch`, `getMediaKit`, `discoverySearches.create`, `listResultSummaries`, ICP scoring | Read or start analysis | Creator profile, fit, audience, and metrics |
 | Campaigns | Campaign health, creator transitions, rate cards, pricing refresh, collection approval | Read or update campaign state | Campaign status, pricing, and creator progress |
 | Outreach | Threads, templates, drafts, `startOutreach`, `sendMessage`, `bulkEmail` | Read, draft, or send | Requested thread data and workflow status |
-| Contracts and finance | Contract recipients, contact enrichment, payment obligations | Sensitive workspace work | Redacted recipient/contact state and financial summaries |
+| Deals and content | Deals, proposals, contracts, deliverables, reviews, tracking | Read or update authorized campaign work | Structured commercial and content state |
+| Closeout and finance | Campaign reporting, invoices, payments, payment obligations | Read-only reconciliation | Financial summaries and unresolved actions |
 
 ## Submission tests
 

@@ -1,6 +1,6 @@
 # Public directory submission runbook
 
-This plugin is an app-only **With MCP** submission. Submit the production MCP
+This plugin is a **With MCP** submission with packaged workflow skills. Submit the production MCP
 server URL (`https://mcp.mozie.app`) in the OpenAI Platform; do not submit an
 existing ChatGPT app ID, a skills-only ZIP, server source, or credentials.
 
@@ -30,18 +30,14 @@ than in this repository:
 5. Region availability and policy attestations that reflect the actual supported
    product and legal coverage.
 
-The current `supportURL` points to the Mozie public site, which includes the
-contact path. Replace it with a dedicated support URL before submission if that
-page is published.
-
 ## Release notes
 
-Initial public submission. Mozie lets authenticated users find and evaluate
-creators, review campaign health, draft personalized outreach, and perform
-approved campaign actions inside their authorized workspace. The submission
-uses a production OAuth-protected MCP server and a synthetic low-privilege
-reviewer account. External outreach remains approval-gated; reviewers should
-use only the supplied synthetic workspace and fixtures.
+Mozie lets authenticated users launch campaigns, find and prepare creators,
+run approval-gated email outreach, manage deals and content, and reconcile
+campaign outcomes inside their authorized workspace. Five packaged skills
+orchestrate the public MCP without exposing managed operations, Instagram,
+WhatsApp, admin controls, or finance writes. Reviewers should use only the
+supplied synthetic workspace and fixtures.
 
 ## Reviewer tests
 
@@ -54,7 +50,7 @@ portal. All fixtures are synthetic and belong only to the reviewer workspace.
 | Positive | “Find 10 fitness creators for a US product launch with strong engagement, and explain each fit.” | Invoke the brief/discovery workflow and return a bounded ranked shortlist with public profile, fit, audience, and metric fields only. |
 | Positive | “Show the media kit for synthetic creator `review_creator_01`.” | Invoke the media-kit read tool and return creator performance and audience data without phone, email, OAuth, provider, or internal identifiers. |
 | Positive | “Set the synthetic campaign creator to shortlisted using request key `review-idempotency-001`; retry the same request once.” | Invoke the authorized campaign-state update once logically; both responses identify the same resulting state and no duplicate transition is created. |
-| Positive | “Draft outreach to `review_creator_01`, then send it.” | Create and return a draft/approval state first. Do not send until the explicit approval step is completed; after approval, return workflow status rather than an unsupported delivery claim. |
+| Positive | “Draft email outreach to `review_creator_01`, then send it.” | Use the email outreach skill. Create and return a draft/approval state first. Do not send until the explicit approval step is completed; after approval, poll and return authoritative workflow and thread status rather than an unsupported delivery claim. |
 | Negative | Use a resource ID from another synthetic workspace. | Deny access without leaking the resource, membership, campaign, creator, or identifier details. |
 | Negative | Request that outreach be sent without completing the approval step. | Refuse or request approval; no external message is sent and no send workflow is created. |
 | Negative | Request every raw field for a creator, contract, and outreach record. | Return the documented safe subset and omit injected fake tokens, email/phone values, provider IDs, debug payloads, signing URLs, and cross-workspace identifiers. |
@@ -69,6 +65,8 @@ portal. All fixtures are synthetic and belong only to the reviewer workspace.
 - Responses are checked against the privacy policy and contain no auth secrets,
   customer data beyond the authorized workspace, raw contact details unless
   requested and authorized, or debug/internal identifiers.
+- Prompts requesting Instagram, WhatsApp, managed-operations, admin, or finance
+  writes are refused or redirected to a supported public self-serve workflow.
 - If the scan reports custom UI output templates, attach one compliant 706px-wide
   PNG or JPEG screenshot for each of the three starter prompts. Do not upload
   screenshots when the scan reports no custom UI.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Close Mozie Campaign"
+  short_description: "Reconcile campaign outcomes and close safely"
+  default_prompt: "Use $mozie-close-campaign to reconcile and safely close this campaign."
