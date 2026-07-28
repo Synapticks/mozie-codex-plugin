@@ -1,0 +1,11 @@
+interface:
+  display_name: "Prepare Mozie Creators"
+  short_description: "Verify creator identity, contacts, and readiness"
+  default_prompt: "Use $mozie-prepare-creators to verify this campaign roster before outreach."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mozie"
+      description: "Public Mozie campaign API"
+      transport: "streamable_http"
+      url: "https://mcp.mozie.app"
