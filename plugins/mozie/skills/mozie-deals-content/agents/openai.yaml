@@ -2,3 +2,10 @@ interface:
   display_name: "Mozie Deals and Content"
   short_description: "Negotiate terms and manage campaign content"
   default_prompt: "Use $mozie-deals-content to move these creator deals and deliverables forward."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mozie"
+      description: "Public Mozie campaign API"
+      transport: "streamable_http"
+      url: "https://mcp.mozie.app"

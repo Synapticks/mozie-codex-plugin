@@ -2,3 +2,10 @@ interface:
   display_name: "Launch Mozie Campaign"
   short_description: "Create campaigns and build accurate shortlists"
   default_prompt: "Use $mozie-launch-campaign to turn this brief into a verified Mozie campaign shortlist."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mozie"
+      description: "Public Mozie campaign API"
+      transport: "streamable_http"
+      url: "https://mcp.mozie.app"

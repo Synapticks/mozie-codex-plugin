@@ -2,3 +2,10 @@ interface:
   display_name: "Close Mozie Campaign"
   short_description: "Reconcile campaign outcomes and close safely"
   default_prompt: "Use $mozie-close-campaign to reconcile and safely close this campaign."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mozie"
+      description: "Public Mozie campaign API"
+      transport: "streamable_http"
+      url: "https://mcp.mozie.app"

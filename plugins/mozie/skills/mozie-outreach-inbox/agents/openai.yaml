@@ -2,3 +2,10 @@ interface:
   display_name: "Mozie Outreach and Inbox"
   short_description: "Draft, approve, send, and triage campaign email"
   default_prompt: "Use $mozie-outreach-inbox to prepare safe personalized email outreach for this campaign."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mozie"
+      description: "Public Mozie campaign API"
+      transport: "streamable_http"
+      url: "https://mcp.mozie.app"
